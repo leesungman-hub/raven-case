@@ -80,15 +80,15 @@ input[type=range]{accent-color:var(--mint);width:150px;height:44px}
 .chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--ln);background:var(--p2);font-size:14px;cursor:pointer}
 .chip.got{border-color:var(--mint);color:var(--mint)}
 .chip.no{opacity:.45}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,440px);aspect-ratio:1;background:#000;padding:3px;border-radius:10px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:440px;aspect-ratio:1;background:#000;padding:3px;border-radius:10px}
 .tile{border:0;padding:0;cursor:pointer;background-size:400% 400%;transition:transform .2s;border-radius:2px;outline:2px solid transparent}
 .tile.sel{outline:3px solid var(--red);z-index:1}
 .tile.lock{cursor:default;box-shadow:inset 0 0 0 1px rgba(159,214,196,.35)}
-.photo{position:relative;width:min(100%,440px)}
+.photo{position:relative;width:100%;max-width:440px}
 .photo img{width:100%;display:block;border-radius:10px}
 .flash{position:absolute;inset:0;background:#fff;border-radius:10px;animation:fl .5s forwards;pointer-events:none}
 @keyframes fl{to{opacity:0}}
-.mos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.mos{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
 .sheet{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:6px 16px}
 .sheet .ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
 .sheet .ln:last-child{border-bottom:0}
