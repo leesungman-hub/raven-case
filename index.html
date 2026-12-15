@@ -293,7 +293,8 @@ function titleHTML(){
   <h1 class="ttl">한남동 유엔빌리지의 스캔들</h1><p class="sub">레이븐 사건 파일 · 챕터 1 「암호명 XYZ」</p>
   <p class="lead">변조된 목소리, 깨진 사진, 그리고 처음부터 거짓말을 하는 의뢰인. 소설 속 문장에 핀을 꽂고, 증거를 분석해 의뢰인의 정체를 밝혀내세요.</p>
   <div class="row"><button class="btn pri" data-act="new">의뢰 받기</button><button class="btn" data-act="shorts">퍼즐부터 바로 하기</button>${sv?`<button class="btn mint" data-act="cont">이어하기</button>`:''}</div>
-  <p class="fine">약 15분 · 소리를 켜면 음성 분석이 더 재미있습니다 · 이 게임은 픽션이며 등장 인물·단체·사건은 실제와 관계없습니다.</p>`}
+  <p class="fine">약 15분 · 소리를 켜면 음성 분석이 더 재미있습니다 · 이 게임은 픽션이며 등장 인물·단체·사건은 실제와 관계없습니다.</p>
+  <p class="fine">챕터 1을 마쳤다면 → <a href="ch2/" style="color:var(--mint)">챕터 2 「요새 속의 피아니스트」</a></p>`}
 function localSaved(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.stage&&d.stage!=='title'?d:null}catch(e){return null}}
 const pinsUsed=id=>Object.keys(S.marks).filter(k=>k.startsWith(id+'-')).length;
 const paraOf=id=>{const p=SCENES[id].paras;return typeof p==='function'?p():p};
@@ -446,9 +447,9 @@ function resultHTML(){
   return `<div class="res"><div class="grade">${gr}</div><div><h2>챕터 1 「암호명 XYZ」 완료</h2><p class="tip">의뢰인은 강태훈 의원. 그리고 그는 처음부터 거짓말을 했다.</p><div class="stat">${rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div></div></div>
   ${S.mem?`<p class="mem">기억 조각 1/5 · "0415. 그 숫자 잊지 마, 무닌." 이 조각들을 모두 모으면 다른 결말이 열립니다.</p>`:`<p class="mem">기억 조각은 잠긴 채 남았습니다. 수첩 속 숫자 두 개를 나란히 놓고 다시 보세요.</p>`}
   <div class="teaser"><b>다음 이야기</b><div class="teas">
-   <div><div class="pan">${panHTML('piano','드론 스캔 · 한남동 3층 거실')}</div><h4>챕터 2 · 요새 속의 피아니스트</h4><p class="tip">내일 오후 3시, 한남동. 참새만 한 드론이 그녀의 창가에 내려앉는다. 그리고 그녀의 개가, 무언가를 피해 뒷걸음질 친다.</p></div>
-   <div><div class="pan lockd">${panHTML('studio','잠김')}</div><h4>챕터 3 · 판도라의 상자</h4><p class="tip">밤 8시, 성수동. 전파가 끊긴 스튜디오에서 그녀가 기다린다.</p></div></div><p class="fine">준비 중입니다.</p></div>
-  <div class="row"><button class="btn pri" data-act="new">처음부터 다시</button><button class="btn" data-act="title">타이틀로</button></div>`}
+   <div><div class="pan">${panHTML('piano','드론 스캔 · 한남동 3층 거실')}</div><h4>챕터 2 · 요새 속의 피아니스트</h4><p class="tip">다음 날 오후 3시, 한남동. 참새만 한 드론이 그녀의 창가에 내려앉는다. 그리고 그녀의 개가, 무언가를 피해 뒷걸음질 친다.</p><a class="btn pri" href="ch2/" style="display:inline-flex;align-items:center;text-decoration:none">챕터 2 시작</a></div>
+   <div><div class="pan lockd">${panHTML('studio','잠김')}</div><h4>챕터 3 · 연기와 시선</h4><p class="tip">소방 점검복을 입고 그녀의 현관에 선다. 연기 속 0.5초, 그녀의 시선이 향하는 곳.</p><p class="fine">준비 중입니다.</p></div></div></div>
+  <div class="row"><button class="btn" data-act="new">처음부터 다시</button><button class="btn" data-act="title">타이틀로</button></div>`}
 function startShorts(){S=fresh();S.shorts=true;S.skip.s1=true;S.shown.s1=1;go('audio')}
 document.addEventListener('click',ev=>{
   const sp=ev.target.closest('#sp');if(sp){specTap(ev);return}
