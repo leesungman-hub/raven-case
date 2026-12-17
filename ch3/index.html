@@ -415,7 +415,7 @@ function resultHTML(){
   ${S.mem?`<p class="mem">기억 조각 3/5 · "누가 이 채널에 들어왔어… 서명은 S.Y.A. 이 사람은 적이 아닐지도 몰라." 조각을 모두 모으면 다른 결말이 열립니다.</p>`:`<p class="mem">기억 조각은 잠긴 채 남았습니다. 이 집의 문을 미리 열어 둔 사람의 서명을 다시 보세요.</p>`}
   <div class="teaser"><b>다음 이야기</b><div class="teas">
    <div><div class="pan lockd">${panHTML('studio','잠김')}</div><h4>챕터 4 · 판도라의 상자</h4><p class="tip">8시 반, 성수동 옛 인쇄소. 전파가 끊긴 스튜디오에서 그녀가 처음으로 입을 연다. "드디어 만나네요, 레이븐."</p></div>
-   <div><div class="pan">${panHTML('yoona','서윤아')}</div><h4>S.Y.A</h4><p class="tip">그녀는 왜 레이븐을 불렀을까. 그리고 10년 전, 지훈의 채널에는 왜 들어갔을까.</p></div></div><p class="fine">챕터 4는 준비 중입니다.</p></div>
+   <div><div class="pan">${panHTML('yoona','서윤아')}</div><h4>S.Y.A</h4><p class="tip">그녀는 왜 레이븐을 불렀을까. 그리고 10년 전, 지훈의 채널에는 왜 들어갔을까.</p></div></div><a class="btn pri" href="../ch4/" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:12px">챕터 4 시작</a></div>
   <div class="row"><button class="btn pri" data-act="new">처음부터 다시</button><button class="btn" data-act="title">타이틀로</button><a class="btn" href="../ch2/" style="display:inline-flex;align-items:center;text-decoration:none">챕터 2로</a></div>`}
 function startShorts(){S=fresh();S.shorts=true;S.skip.s1=true;S.shown.s1=1;S.skip.s2=true;S.shown.s2=1;S.op.done=true;S.op.slots=SOL.slice();go('gaze')}
 document.addEventListener('click',ev=>{
