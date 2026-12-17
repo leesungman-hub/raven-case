@@ -423,7 +423,7 @@ function resultHTML(){
   ${S.mem?`<p class="mem">기억 조각 4/5 · "내가 잘못되면, 이걸 내 딸에게." 10년 전 그 봉투를 받은 사람은 지훈이었다. 마지막 조각은 챕터 5에서 열립니다.</p>`:`<p class="mem">기억 조각은 잠긴 채 남았습니다. 악보 뒷면의 이니셜을 다시 보세요.</p>`}
   <div class="teaser"><b>다음 이야기</b><div class="teas">
    <div><div class="pan lockd">${panHTML('client','잠김')}</div><h4>챕터 5 · 월요일 10시</h4><p class="tip">강태훈의 출마 기자회견. 밤새 두 개의 녹음을 겹쳐 본다. 그리고 기자 한 명이 일어선다.</p></div>
-   <div><div class="pan">${panHTML('jihun','기억 조각 5/5')}</div><h4>지훈의 마지막 메시지</h4><p class="tip">당신의 선택은 기록되었습니다. 결말은 세 갈래입니다.</p></div></div><p class="fine">챕터 5는 준비 중입니다.</p></div>
+   <div><div class="pan">${panHTML('jihun','기억 조각 5/5')}</div><h4>지훈의 마지막 메시지</h4><p class="tip">당신의 선택은 기록되었습니다. 결말은 세 갈래입니다.</p></div></div><a class="btn pri" href="../ch5/" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:12px">챕터 5 시작</a></div>
   <div class="row"><button class="btn pri" data-act="new">처음부터 다시</button><button class="btn" data-act="title">타이틀로</button><a class="btn" href="../ch3/" style="display:inline-flex;align-items:center;text-decoration:none">챕터 3으로</a></div>`}
 function startShorts(){S=fresh();S.shorts=true;S.skip.s1=true;S.shown.s1=1;go('rebut')}
 document.addEventListener('click',ev=>{

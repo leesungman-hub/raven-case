@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>레이븐 사건 파일 챕터 5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="레이븐 사건 파일 챕터 5 「월요일 10시」. 두 목소리의 성문을 겹치고, 기자회견 질문 순서를 정해 세 가지 결말 중 하나에 이르는 웹 추리 게임 최종장. 픽션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Chapter 5 shares chapter 1's look; the voiceprint overlay, question order and ending list are this chapter's own */
+:root{color-scheme:dark;--bg:#111316;--p:#191c20;--p2:#21252a;--ink:#ece8e1;--mu:#a9a49c;--ln:#30353b;--red:#e2333f;--mint:#9fd6c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(16px,3vw);background:rgba(17,19,22,.94);border-bottom:1px solid var(--ln)}
+.bar .nm{flex:1;line-height:1.3}
+.bar .nm b{font-family:"Noto Serif KR",serif;font-size:16px;display:block}
+.bar .nm small{color:var(--mu);font-size:13px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);cursor:pointer;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:#4b525a}
+.btn:focus-visible,.s:focus-visible,.tile:focus-visible,.blank:focus-visible,.chip:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.mint{color:var(--mint);border-color:#3d5a52}
+.btn:disabled{opacity:.4;cursor:default}
+.badge{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;text-align:center}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;max-width:1180px;margin:0 auto;padding:22px max(16px,3vw) 48px}
+.wrap.full{grid-template-columns:minmax(0,1fr)}
+#book{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:16px;align-self:start;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+#book h3{margin:0 0 12px;font:700 18px "Noto Serif KR",serif;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;margin-bottom:8px}
+.card b{display:block;font-size:15px}
+.card span{font-size:13px;color:var(--mu)}
+.card.hint{border-style:dashed}
+.card.hint b::after{content:" · 무닌 복구";font-weight:400;font-size:13px;color:var(--mint)}
+.memo{font-size:13px;color:var(--mu);border-left:2px solid var(--ln);padding:2px 0 2px 10px;margin:6px 0}
+.empty{font-size:14px;color:var(--mu)}
+.thumb{width:100%;border-radius:8px;margin-bottom:10px;display:block}
+.ttl{font:700 clamp(28px,4.6vw,46px)/1.12 "Noto Serif KR",serif;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
+.sub{color:var(--mu);margin:0 0 14px;font-size:16px}
+.hero{position:relative;height:clamp(240px,44vh,440px);border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.rain{animation:rain 1.1s linear infinite}
+@keyframes rain{from{transform:translateY(-60px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.rain{animation:none}}
+.lead{font-family:"Noto Serif KR",serif;font-size:17px;max-width:60ch}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.fine{font-size:13px;color:var(--mu)}
+.scn{display:flex;justify-content:space-between;align-items:end;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:16px}
+.scn b{font:700 28px/1.1 "Noto Serif KR",serif;display:block}
+.scn span{color:var(--mu);font-size:14px}
+.pins{font-size:14px;color:var(--mu);white-space:nowrap}
+.pins i{font-style:normal;color:var(--red)}
+.novel p{font:17px/1.95 "Noto Serif KR",serif;max-width:62ch;margin:0 0 18px}
+.novel p.new{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.novel p.new{animation:none}}
+.s{cursor:pointer;border-radius:3px}
+.s:hover{background:rgba(255,255,255,.06)}
+.s.on{background:linear-gradient(transparent 60%,rgba(226,51,63,.5) 60%)}
+.s.glow{text-decoration:underline dotted var(--mint) 2px;text-underline-offset:5px}
+.sum{font:16px/1.8 "Noto Serif KR",serif;color:var(--mu);border:1px dashed var(--ln);border-radius:8px;padding:12px 14px}
+.tip{font-size:14px;color:var(--mu);margin:0 0 14px}
+.mu{margin-top:20px;border-left:3px solid var(--mint);background:var(--p);padding:8px 14px;border-radius:0 8px 8px 0}
+.mu p{margin:5px 0;color:var(--mint);font-size:15px}
+.mu p.old{opacity:.5}
+.mu p::before{content:"무닌  ";font-weight:600;white-space:pre}
+h2{font:700 clamp(24px,3.4vw,32px)/1.15 "Noto Serif KR",serif;margin:0 0 8px}
+.fig{position:relative;height:clamp(240px,38vh,340px);background:#0c0e10;border:1px solid var(--ln);border-radius:10px;overflow:hidden;cursor:crosshair}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.ctrl label{display:flex;align-items:center;gap:10px;font-size:15px}
+input[type=range]{accent-color:var(--mint);width:150px;height:44px}
+.found{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--ln);background:var(--p2);font-size:14px;cursor:pointer}
+.chip.got{border-color:var(--mint);color:var(--mint)}
+.chip.no{opacity:.45}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:440px;aspect-ratio:1;background:#000;padding:3px;border-radius:10px}
+.tile{border:0;padding:0;cursor:pointer;background-size:400% 400%;transition:transform .2s;border-radius:2px;outline:2px solid transparent}
+.tile.sel{outline:3px solid var(--red);z-index:1}
+.tile.lock{cursor:default;box-shadow:inset 0 0 0 1px rgba(159,214,196,.35)}
+.photo{position:relative;width:100%;max-width:440px}
+.photo img{width:100%;display:block;border-radius:10px}
+.flash{position:absolute;inset:0;background:#fff;border-radius:10px;animation:fl .5s forwards;pointer-events:none}
+@keyframes fl{to{opacity:0}}
+.mos{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+.sheet{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:6px 16px}
+.sheet .ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.sheet .ln:last-child{border-bottom:0}
+.sheet .ln span{color:var(--mu);font-size:15px}
+.blank{min-height:44px;width:100%;text-align:left;padding:0 14px;border-radius:8px;border:1px dashed #56606a;background:var(--bg);cursor:pointer;font-size:15px}
+.blank.fill{border-style:solid;border-color:#56606a}
+.blank.open{border-color:var(--mint)}
+.blank.bad{border-color:var(--red);color:#ff9aa1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:12px;background:var(--p2);border-radius:10px}
+.concl{font:17px/1.8 "Noto Serif KR",serif;border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:14px 0}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.cand{text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:14px;cursor:pointer;line-height:1.5}
+.cand:hover{border-color:#56606a}
+.cand b{font:700 20px "Noto Serif KR",serif;display:block;margin-bottom:6px}
+.cand .k{font-size:13px;color:var(--mu);display:block;margin-top:8px}
+.cand .v{font-size:15px;display:block}
+.grade{font:700 clamp(72px,12vw,120px)/1 "Noto Serif KR",serif;color:var(--red)}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;font-size:16px;max-width:420px}
+.stat b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mem{font:16px/1.8 "Noto Serif KR",serif;background:var(--p);border:1px solid #3d5a52;border-radius:10px;padding:12px 16px;color:var(--mint)}
+.teaser{margin-top:26px;border-top:1px solid var(--ln);padding-top:18px}
+.teaser b{font:700 22px "Noto Serif KR",serif}
+.cut{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--ln);width:100%;aspect-ratio:16/9;max-height:46vh;margin-bottom:18px;background:#000}
+.cut.in{animation:cin .9s ease}
+@keyframes cin{from{opacity:0}}
+.cut img,.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.15)}}
+.cut .cap,.pan .cap{position:absolute;left:10px;bottom:10px;background:rgba(10,11,13,.8);padding:3px 10px;border-radius:6px;font-size:13px;color:var(--ink)}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx.rain{inset:-180px 0 0;background-size:180px 180px;opacity:.6;animation:rf .55s linear infinite}
+@keyframes rf{to{transform:translate(-30px,180px)}}
+.fx.lamp{background:radial-gradient(circle at var(--lx,40%) var(--ly,45%),rgba(255,210,140,.3),transparent 32%);animation:fk 6s steps(1) infinite}
+@keyframes fk{0%,100%{opacity:1}46%{opacity:.5}47%{opacity:1}51%{opacity:.7}52%{opacity:1}}
+.fx.sweep{background:linear-gradient(100deg,transparent 42%,rgba(255,196,130,.2) 50%,transparent 58%);background-size:300% 100%;animation:sw 7s linear infinite}
+@keyframes sw{from{background-position:130% 0}to{background-position:-130% 0}}
+.fx.scan{background:repeating-linear-gradient(0deg,rgba(159,214,196,.1) 0 2px,transparent 2px 5px);animation:sc 4s steps(20) infinite}
+@keyframes sc{50%{opacity:.4}}
+.fx.vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.mem-cut img{filter:grayscale(1) sepia(.25) brightness(.85);animation:none;transform:scale(1.06)}
+.poster{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;height:clamp(260px,46vh,460px)}
+.pan{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--ln);background:#000}
+.teas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.teas .pan{height:220px}
+.teas .lockd img{filter:brightness(.35) grayscale(.6);animation:none}
+.teas h4{margin:8px 0 2px;font:700 18px "Noto Serif KR",serif}
+@media(prefers-reduced-motion:reduce){.cut img,.pan img,.fx,.cut.in{animation:none!important}}
+@media(max-width:600px){.bar{gap:6px}.bar .nm small{display:none}.bar .nm b{font-size:15px}.bar .btn{padding:0 10px;font-size:14px}.cut{aspect-ratio:4/3}.teas{grid-template-columns:minmax(0,1fr)}}
+.back{display:none}
+.wrap.full #book{display:none}
+@media(min-width:901px){#bookBtn{display:none}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}#book{display:none}#book.open{display:block;position:fixed;left:0;right:0;bottom:0;top:auto;max-height:72vh;z-index:9;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.6)}#book.open .back{display:inline-flex;align-items:center}}
+@media(max-width:700px){.cands{grid-template-columns:minmax(0,1fr)}.mos{grid-template-columns:minmax(0,1fr)}.sheet .ln{grid-template-columns:minmax(0,1fr);gap:6px}.res{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:8px 14px;margin:0 0 14px}
+.rules p{margin:6px 0;font-size:14px;color:var(--mu);display:flex;gap:10px}
+.rules b{color:var(--mint);min-width:14px}
+.slots{list-style:none;counter-reset:s;padding:0;margin:0 0 6px;display:grid;gap:8px;max-width:560px}
+.slots li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px}
+.slots li::before{content:counter(s);font:700 18px "Noto Serif KR",serif;color:var(--red);text-align:center}
+.opc{min-height:46px;width:100%;text-align:left;padding:0 14px;border-radius:8px;font-size:15px;display:flex;align-items:center}
+.opc.in{border:1px solid #56606a;background:var(--p2);cursor:pointer}
+.opc.in.bad{border-color:var(--red);color:#ff9aa1}
+.opc.empty{border:1px dashed #3a4047;color:var(--mu)}
+.vp{position:relative;max-width:720px;height:clamp(200px,34vh,300px);background:#0c0e10;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.vp canvas{position:absolute;inset:0;width:100%;height:100%}
+.vpm{position:absolute;right:14px;top:10px;font:700 30px "IBM Plex Sans KR",sans-serif;color:#ff9aa1}
+.vpm.ok{color:var(--mint)}
+.ctrl label b{min-width:54px;font-weight:600;color:var(--ink)}
+.tip.final b{color:#ff9aa1}
+.cands.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.end{border:1px dashed var(--ln);border-radius:12px;padding:12px 14px;background:var(--p)}
+.end b{display:block;font:700 17px "Noto Serif KR",serif;margin-bottom:6px;color:var(--mu)}
+.end span{font-size:14px;color:var(--mu);line-height:1.6}
+.end.got{border-style:solid;border-color:var(--mint)}
+.end.got b{color:var(--mint)}
+@media(max-width:700px){.cands.two,.ends{grid-template-columns:minmax(0,1fr)}input[type=range]{width:120px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="nm"><b>레이븐 사건 파일</b><small>챕터 5 「월요일 10시」 · 픽션</small></div>
+  <button class="btn" id="sndBtn" data-act="snd" aria-pressed="true">소리 켬</button>
+  <button class="btn mint" id="hintBtn" data-act="hint">무닌 힌트</button>
+  <button class="btn" id="bookBtn" data-act="book">수첩<span class="badge" id="bookN">0</span></button>
+</header>
+<div class="wrap" id="wrap">
+  <main id="stage"><p class="lead">사건 파일을 여는 중…</p></main>
+  <aside id="book"></aside>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='raven-ch5-v1',IMGDIR='../img/';
+const CARDS={
+  m1:{t:'첫 의뢰 음성의 변조 기록',d:'음높이 82%, 속도 94%로 낮췄다. 거꾸로 돌리면 원래 목소리가 나온다.'},
+  m2:{t:'10년 전 녹음 · 사본',d:'USB를 열던 순간 무닌이 남겨 둔 사본.'},
+  m3:{t:'커피 세 잔',d:'권장량 초과.'},
+  n1:{t:'진소연 기자',d:'10년 전 한지훈과 같은 부서. 녹음기를 들고 회견장에 들어간다.'},
+  n2:{t:'그의 수법 · "AI 조작"',d:'지난달 다른 의혹에 한 시간 만에 "딥페이크"라고 발표했다.'},
+  n3:{t:'검은 우비 · 인천공항 방향',d:'두 번째 해결사가 성수동이 아니라 공항 쪽으로 움직인다.'},
+  n4:{t:'생중계 대기 12만 명',d:'회견을 기다리는 시청자 수.'},
+  v1:{t:'성문 일치 98.7%',d:'변조를 벗긴 의뢰인의 목소리와 10년 전 녹음은 같은 사람이다.'}
+};
+const REQ=['m1','m2','n1','n2','n3','v1'],DECOY=['m3','n4'];
+const ENDN={A:'엔딩 A · 한 수 위',B:'엔딩 B · 어긋난 연대',C:'엔딩 C · 월요일 10시'};
+const ending=()=>S.choice==='k'?'A':S.final===1?'C':'B';
+const SCENES={
+  s1:{time:'월요일 새벽 5:12',place:'레이븐의 사무실',pins:3,next:'voice',paras:[
+    ['월요일 새벽 5시 12분. 창밖이 푸르게 밝아 오고 있었다.','책상 위에는 빈 커피잔 세 개.',{c:'m3',t:'「커피는 세 잔째입니다. 권장량을 넘었어요.」'}],
+    ['모니터에는 파형 두 개가 나란히 떠 있었다.','왼쪽은 10년 전 녹음.',{c:'m2',t:'「USB를 열던 그 순간, 사본을 하나 남겨 두었습니다. 지훈 씨라면 그렇게 했을 거예요.」'}],
+    ['오른쪽은 일주일 전, 내게 의뢰를 맡긴 남자의 목소리.',{c:'m1',t:'「첫 의뢰 음성의 변조 기록입니다. 음높이 82퍼센트, 속도 94퍼센트로 낮췄어요. 거꾸로 돌리면 원래 목소리가 나옵니다.」'}],
+    ['오늘 오전 10시, 강태훈의 출마 기자회견.','「두 목소리가 같은 사람이라는 걸 증명하면, 그는 더 이상 \'모른다\'고 말할 수 없습니다.」','「변조를 벗겨 보죠.」']],
+    sum:'월요일 새벽, 레이븐과 무닌은 밤새 두 개의 녹음을 들여다본다. 10년 전 녹음의 사본, 그리고 첫 의뢰 때의 변조 음성. 변조 기록은 음높이 82%, 속도 94%. 오전 10시에는 강태훈의 출마 기자회견이 있다. (요약본에서는 핀을 꽂을 수 없습니다.)'},
+  s2:{time:'오전 9:40',place:'기자회견장 앞',pins:3,next:'press',paras:[
+    ['9시 40분. 회견장 앞은 중계차로 가득했다.','휴대폰이 울렸다. 낯선 번호.'],
+    [{c:'n1',t:'「진소연입니다. 10년 전, 한지훈 기자와 같은 부서에 있었어요. 오늘 회견장에 들어갑니다.」'},'「서윤아 씨가 연락을 줬어요. 녹음기 하나 들고 가라고.」'],
+    ['「조심하세요.」 무닌이 끼어들었다.',{c:'n2',t:'「지난달 다른 의혹이 나왔을 때, 강태훈 측은 한 시간 만에 \'AI로 만든 딥페이크\'라고 발표했습니다. 같은 수를 쓸 거예요.」'},{c:'n4',t:'「참고로 회견 생중계 대기 인원은 12만 명입니다.」'}],
+    ['그리고 스마트워치가 떨렸다.',{c:'n3',t:'「검은 우비, 다시 포착. 성수동이 아니라… 인천공항 방향으로 이동 중입니다.」'},'「질문 순서를 정해 주세요, 레이븐 씨. 기회는 한 번이에요.」 진 기자가 말했다.']],
+    sum:'회견 20분 전. 한지훈의 옛 동료 진소연 기자가 녹음기를 들고 회견장에 들어간다. 무닌은 강태훈 측이 지난번에도 "AI 딥페이크"라고 대응했다고 경고한다. 검은 우비는 인천공항 쪽으로 움직이고 있다. (요약본에서는 핀을 꽂을 수 없습니다.)'},
+  s3:{time:'오전 10:00',place:'출마 기자회견 · 생중계',pins:0,next:'result',noskip:1,paras:()=>{
+    const p=[['오전 10시. 플래시가 터졌다.','「저는 오늘, 방산 비리 척결을 약속드리려 합니다.」','변조되지 않은 목소리. 나는 이 목소리를 세 번째 듣는다.'],
+      ['진소연 기자가 일어섰다.','「10년 전 4월 14일 밤, 어디 계셨습니까?」 「…기억나지 않습니다.」','「서진우 감사관을 아십니까?」 「모르는 이름입니다.」','그녀가 녹음기의 재생 버튼을 눌렀다.','「월요일까지 정리해. 감사관은… 내가 처리하지.」'],
+      ['「AI로 만든 가짜입니다.」 그가 웃었다.','진 기자가 종이 한 장을 들었다. 「성문 대조 결과 98.7퍼센트. 의원님이 지난주 한 해결사에게 보낸 음성과 같은 사람입니다.」','회견장의 셔터 소리가 멎었다.']];
+    const e=ending();
+    if(e==='A')p.push(['…그리고 그 해결사는 나였다.','그날 밤 내가 넘긴 USB는 비어 있었다. 서윤아는 처음부터 복사본을 진 기자에게 맡겨 두었다.','한 수 위였다. 나는 그녀의 판 위에서 움직인 말 하나였다.'],
+      ['통장에 성공 보수가 들어왔다.','「기억 조각 5… 열리지 않습니다.」 무닌이 말했다. 「지훈 씨는 이 기록을, 그를 도운 사람에게는 남기지 않았어요.」','서랍 속에는 악보 한 장만 남았다.']);
+    else if(e==='B')p.push(['회견은 무너졌다. 그런데 그 시각, 무닌의 경고가 늦게 떴다.','「인천공항… 검은 우비가 출국장에 있습니다.」','우리는 회견장만 봤다. 그가 노린 건 회견이 아니라 증인이었다.'],
+      ['서윤아의 휴대폰은 꺼져 있었다.','출국 기록은 남았지만, 그녀가 비행기에 탔는지는 아무도 모른다.','「기억 조각 5는… 아직 잠겨 있습니다.」']);
+    else p.push(['「인천공항, 검은 우비 확인. 공항 경찰에 신고했습니다.」 무닌이 말했다.','우리는 회견보다 먼저, 증인을 지켰다.','그날 밤 출국장. 서윤아가 게이트 앞에서 돌아봤다.','「고마워요, 레이븐.」'],
+      ['「기억 조각 5/5 잠금 해제. 지훈 씨의 마지막 메시지입니다.」','"무닌, 이걸 듣고 있다면 내가 끝내지 못했다는 뜻이겠지. 괜찮아. 넌 기억하는 게 일이니까. 0415, 잊지 말아 줘."','"…수고했어, 무닌."'],
+      ['나는 악보 한 장을 책상 서랍에 넣고 닫았다.','「기억 복원, 100퍼센트.」','모니터에 새 의뢰 알림이 떴다. #XYZ_····']);
+    return p}}
+};
+const PICS={
+  office:{pos:'50% 50%',fx:['rain','sweep']},
+  pov:{pos:'50% 52%',fx:['rain']},
+  client:{pos:'50% 30%',fx:[]},
+  yoona:{pos:'50% 20%',fx:[]},
+  jihunC:{src:'jihun',pos:'50% 24%',fx:['rain']},
+  jihun:{pos:'50% 24%',fx:['rain','scan'],mem:1}};
+const CUTS={
+  s1:[[0,'office','05:12 · 레이븐의 사무실'],[1,'pov','두 개의 파형']],
+  s2:[[0,'client','09:40 · 회견 20분 전'],[1,'pov','낯선 번호 · 진소연 기자'],[3,'yoona','서윤아 · 오늘 밤 출국']],
+  s3:()=>{const e=ending(),c=[[0,'client','10:00 · 출마 기자회견 생중계']];
+    if(e==='A')c.push([3,'office','성공 보수 입금 · 기억 조각 5 잠김']);
+    else if(e==='B')c.push([3,'pov','인천공항 · 연락 두절']);
+    else c.push([3,'yoona','출국장 · "고마워요, 레이븐."'],[4,'jihunC','기억 조각 5/5 · 한지훈'],[5,'office','레이븐 사건 파일, 다음 사건']);
+    return c}};
+let RAIN='',LASTCUT='';
+{let s=3,l='';const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<34;i++){const x=R()*180,y=R()*180,h=10+R()*18;l+=`<line x1='${x.toFixed(0)}' y1='${y.toFixed(0)}' x2='${(x-3).toFixed(0)}' y2='${(y+h).toFixed(0)}'/>`}
+  RAIN=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g stroke='rgba(215,228,238,.45)' stroke-width='1.1'>${l}</g></svg>`)}")`}
+function panHTML(img,cap){const p=PICS[img];
+  return `<img src="${IMGDIR}${p.src||img}.jpg" alt="${cap}" style="object-position:${p.pos};transform-origin:${p.pos}">`+p.fx.map(f=>`<div class="fx ${f}" style="${f==='rain'?`background-image:${RAIN}`:''}"></div>`).join('')+`<div class="fx vig"></div>${cap?`<span class="cap">${cap}</span>`:''}`}
+function cutFor(id,n){const C=CUTS[id],A=typeof C==='function'?C():(C||[]);const L=A.filter(c=>c[0]<=n-1);return L[L.length-1]}
+function cutHTML(c){if(!c)return '';const isNew=c[1]+c[2]!==LASTCUT;LASTCUT=c[1]+c[2];return `<div class="cut${isNew?' in':''}${PICS[c[1]].mem?' mem-cut':''}" data-k="${c[1]+c[2]}">${panHTML(c[1],c[2])}</div>`}
+/* sound */
+let SND=true;try{SND=localStorage.getItem('raven-snd')!=='0'}catch(e){}
+let AC=null,AMB=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function startAmb(){if(!SND||AMB||!ac())return;const C=AC,b=C.createBuffer(1,C.sampleRate*3,C.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=l*.97+w*.03;d[i]=w*.5+l*2}
+  const s=C.createBufferSource();s.buffer=b;s.loop=true;const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;const g=C.createGain();g.gain.value=0;g.gain.setTargetAtTime(0.07,C.currentTime,1.2);s.connect(lp);lp.connect(g);g.connect(C.destination);s.start();AMB={s,g}}
+function stopAmb(){if(!AMB)return;const a=AMB;AMB=null;a.g.gain.setTargetAtTime(0,AC.currentTime,.3);setTimeout(()=>{try{a.s.stop()}catch(e){}},900)}
+function sfx(k){if(!SND||!ac())return;const C=AC,t=C.currentTime;
+  const tone=(f,a,du,g,ty)=>{const o=C.createOscillator(),gn=C.createGain();o.type=ty||'sine';o.frequency.value=f;gn.gain.setValueAtTime(0,t+a);gn.gain.linearRampToValueAtTime(g,t+a+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+a+du);o.connect(gn);gn.connect(C.destination);o.start(t+a);o.stop(t+a+du+.02)};
+  const hit=(a,du,g,fr)=>{const b=C.createBuffer(1,C.sampleRate*du,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=C.createBufferSource(),fl=C.createBiquadFilter(),gn=C.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=fr;gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(C.destination);s.start(t+a)};
+  if(k==='ping'){tone(988,0,.25,.08);tone(1480,.09,.35,.07)}
+  else if(k==='pin'){hit(0,.05,.5,2500)}
+  else if(k==='card'){tone(520,0,.08,.05,'triangle')}
+  else if(k==='ok'){tone(660,0,.2,.06);tone(880,.1,.3,.06)}
+  else if(k==='no'){tone(220,0,.25,.07,'triangle')}
+  else if(k==='shutter'){for(let i=0;i<6;i++)hit(i*.11,.04,.6,3200)}
+  else if(k==='beat'){tone(55,0,.2,.25);tone(50,.22,.2,.18)}
+  else if(k==='match'){tone(523,0,.3,.06);tone(659,.12,.3,.06);tone(784,.24,.5,.07)}
+  else if(k==='key'){tone(440,0,.5,.05);tone(440.8,0,.5,.05)}}
+function speak(t){if(!SND||!window.speechSynthesis)return;try{const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang));if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[「」"…]/g,' '));u.voice=v;u.lang='ko-KR';u.rate=1.08;u.pitch=.75;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
+function setSnd(on){SND=on;try{localStorage.setItem('raven-snd',on?'1':'0')}catch(e){}const b=$('#sndBtn');b.textContent=on?'소리 켬':'소리 끔';b.setAttribute('aria-pressed',on);if(on)startAmb();else{stopAmb();try{speechSynthesis.cancel()}catch(e){}}}
+const PINGS={s2:[4]};
+const HINTS={
+  s1:['두 목소리를 비교하려면 무엇이 필요할까요. 기록해 두세요.','10년 전 녹음을 어디서 구했는지, 그리고 첫 의뢰 음성을 어떻게 변조했는지.','중요한 문장에 점선을 그어 두었습니다. 핀은 3개.'],
+  s2:['회견장에 들어갈 사람, 그의 수법, 그리고 골목에 있던 그 사람.','진 기자가 누구인지, 강태훈 측이 지난번에 뭐라고 했는지, 검은 우비가 어디로 가는지.','중요한 문장에 점선을 그어 두었습니다. 핀은 3개.'],
+  voice:['빨간 선은 변조된 첫 의뢰 음성, 민트 선은 10년 전 녹음입니다. 슬라이더로 빨간 선을 민트 선에 겹치세요.','변조는 음높이 ×0.82, 속도 ×0.94였습니다. 되돌리려면 나눠야 해요. 1÷0.82와 1÷0.94.','음높이 1.22, 속도 1.06으로 맞춰 두었습니다.'],
+  press:['질문 메모 4줄이 순서를 정해 줍니다. 그리고 쓰면 안 되는 카드가 2장 있어요.','서윤아의 이름이 나오는 질문, 증거가 없는 질문은 빼세요. 행방 → 부인 → 녹음 → 반박.','행방 → 서진우를 아는가 → 녹음 재생 → 성문 대조 순서입니다.'],
+  deduce:['빈칸마다 맞는 카드는 하나입니다.','변조를 벗긴 목소리, 그의 수법, 그리고 녹음을 꺼낼 사람.','수첩에 없던 기록을 복구했습니다.']
+};
+/* ---------- evidence 9: voiceprint overlay ---------- */
+const PM=.82,SM=.94,PT=1.22,ST=1.06;
+const f0=x=>.55+.2*Math.sin(2*Math.PI*1.3*x)+.1*Math.sin(2*Math.PI*(4.1*x+.3))+.05*Math.sin(2*Math.PI*9*x);
+const voiced=x=>Math.sin(2*Math.PI*6.5*x+.4)>-.35;
+const vMatch=()=>{const dp=Math.abs(S.vp.p*PM-1),ds=Math.abs(S.vp.s*SM-1);return dp<.012&&ds<.012?98.7:Math.max(0,Math.min(97.9,100-dp*260-ds*320))};
+function voiceHTML(){
+  const done=S.vp.done,m=vMatch();
+  return `${S.shorts?'<p class="tip">쇼츠의 그 장면입니다. 두 파형을 하나로 겹쳐 보세요.</p>':''}<h2>증거 9 · 성문 대조</h2><p class="tip">민트 선은 10년 전 녹음, 빨간 선은 변조된 첫 의뢰 음성의 음높이 곡선입니다. 슬라이더로 변조를 되돌려 두 선을 겹치세요. 일치율 98% 이상이면 같은 사람입니다.</p>
+  <div class="vp"><canvas id="vpc" aria-label="두 음성의 음높이 곡선"></canvas><div class="vpm" id="vpm">${m.toFixed(1)}%</div></div>
+  <div class="ctrl"><label>음높이 <input type="range" id="vpP" min="0.70" max="1.40" step="0.02" value="${S.vp.p}" ${done?'disabled':''}><b id="vpPv">×${S.vp.p.toFixed(2)}</b></label>
+  <label>속도 <input type="range" id="vpS" min="0.80" max="1.20" step="0.02" value="${S.vp.s}" ${done?'disabled':''}><b id="vpSv">×${S.vp.s.toFixed(2)}</b></label></div>
+  <div class="row">${done?'<button class="btn pri" data-act="next">다음으로</button>':`<button class="btn pri" data-act="vcheck" id="vpBtn" ${m<98?'disabled':''}>대조 확정</button>`}</div>`}
+function vDraw(){const cv=$('#vpc');if(!cv)return;const W=cv.clientWidth,H=cv.clientHeight,dp=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+  const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);
+  x.strokeStyle='rgba(236,232,225,.08)';x.lineWidth=1;for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,H*i/6);x.lineTo(W,H*i/6);x.stroke()}
+  const Y=v=>H*(1-(v-.05)/1.1);
+  const line=(fn,gate,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';let on=false;x.beginPath();for(let i=0;i<=W;i+=2){const u=i/W;if(gate(u)){const y=Y(fn(u));on?x.lineTo(i,y):x.moveTo(i,y);on=true}else on=false}x.stroke()};
+  line(f0,voiced,'#9fd6c4',4);
+  const p=S.vp.p,s=S.vp.s;line(u=>p*PM*f0(u*s*SM),u=>voiced(u*s*SM),'rgba(226,51,63,.9)',2.5);
+  x.font='12px "IBM Plex Sans KR",sans-serif';x.fillStyle='#9fd6c4';x.fillText('10년 전 녹음',10,18);x.fillStyle='#ff9aa1';x.fillText('첫 의뢰 음성 (변조)',10,36)}
+function vInput(){const p=+$('#vpP').value,s=+$('#vpS').value;S.vp.p=p;S.vp.s=s;$('#vpPv').textContent='×'+p.toFixed(2);$('#vpSv').textContent='×'+s.toFixed(2);
+  const m=vMatch();const mm=$('#vpm');mm.textContent=m.toFixed(1)+'%';mm.classList.toggle('ok',m>=98);$('#vpBtn')&&($('#vpBtn').disabled=m<98);vDraw();save()}
+function vCheck(){if(vMatch()<98)return;S.vp.done=true;addCard('v1',(S.tier.voice||0)>=3?'hint':'self');sfx('match');say('10년 전 녹음과 성문 일치율, 98.7퍼센트. 같은 사람입니다.');save();render()}
+/* ---------- evidence 10: question order ---------- */
+const OPS={A:'"10년 전 4월 14일 밤, 어디 계셨습니까?"',B:'"서진우 감사관을 아십니까?"',C:'녹음기 재생',D:'성문 대조 결과 98.7% 공개',X1:'"서윤아 씨를 협박하셨습니까?"',X2:'"두 번째 해결사를 보내셨습니까?"'};
+const POOL=['C','X1','A','D','X2','B'],SOL=['A','B','C','D'];
+const RULES=['첫 질문은 그가 쉽게 거짓말할 수 있는 것. 그날 밤의 행방부터.','증거를 보이기 전에, 먼저 모른다고 말하게 한다.','녹음이 나오면 그는 "AI 조작"이라 할 것이다. 반박은 바로 다음에.','서윤아의 이름은 나오면 안 된다. 증거 없는 질문도 안 된다.'];
+function pressHTML(){
+  const sl=S.op.slots,done=S.op.done;
+  return `<h2>증거 10 · 질문 순서</h2><p class="tip">진소연 기자가 회견장에서 던질 질문의 순서를 정하세요. 카드를 눌러 칸에 넣고, 다시 누르면 빠집니다. 6장 중 4장만 씁니다.</p>
+  <div class="rules">${RULES.map((r,i)=>`<p><b>${i+1}</b>${r}</p>`).join('')}</div>
+  <ol class="slots">${[0,1,2,3].map(i=>`<li>${sl[i]?`<button class="opc in${S.op.bad.includes(i)?' bad':''}" data-act="opout" data-i="${i}" ${done?'disabled':''}>${OPS[sl[i]]}</button>`:'<span class="opc empty">빈 칸</span>'}</li>`).join('')}</ol>
+  ${done?'':`<div class="pick">${POOL.filter(k=>!sl.includes(k)).map(k=>`<button class="chip" data-act="opin" data-k="${k}">${OPS[k]}</button>`).join('')}</div>`}
+  <div class="row">${done?'<button class="btn pri" data-act="next">질문지 전송</button>':`<button class="btn pri" data-act="opcheck" ${sl.filter(Boolean).length<4?'disabled':''}>순서 확정</button>`}</div>`}
+function opCheck(){
+  const sl=S.op.slots;let msg='';S.op.bad=[];
+  const xi=sl.findIndex(k=>k==='X1'||k==='X2');
+  if(xi>=0){S.op.bad=[xi];msg=sl[xi]==='X1'?'메모 4번. 그녀의 이름이 나오는 순간, 그는 증인을 공격할 겁니다.':'메모 4번. 증거가 없는 질문은 진 기자를 위험하게 만들어요.'}
+  else{const pos=k=>sl.indexOf(k);
+    if(pos('A')!==0){S.op.bad=[0];msg='메모 1번과 맞지 않습니다. 첫 질문은 그날 밤의 행방이에요.'}
+    else if(pos('B')>pos('C')){S.op.bad=[pos('C')];msg='메모 2번. 녹음부터 틀면 그는 "모른다"는 거짓말을 할 기회가 없어요.'}
+    else if(pos('D')!==pos('C')+1){S.op.bad=[pos('D')];msg='메모 3번. "AI 조작"이라는 말이 나오면, 반박은 바로 다음이어야 합니다.'}}
+  if(msg){S.wrong++;sfx('no');say(msg)}else{S.op.done=true;sfx('ok');say('순서 확인. 진 기자에게 질문지를 보냅니다.')}save();render()}
+/* ---------- deduce + final ---------- */
+const STEPS=[[['변조를 벗긴 의뢰인의 목소리는','b1','v1'],['녹음이 나오면 그는 분명','b2','n2'],['그 녹음을 세상에 꺼낼 사람은','b3','n1']]];
+const CONCL=['변조를 벗긴 의뢰인의 목소리는 10년 전 녹음과 같은 사람이다. 그는 녹음을 "AI 조작"이라 부를 것이고, 우리는 성문으로 답한다. 그 녹음을 꺼낼 사람은 지훈의 옛 동료다.'];
+const CANDS=[
+  {n:'기자 매수',a:'질문할 기자를 미리 골라 두었다',b:'진소연 기자는 그의 명단에 없었다'},
+  {n:'증인 제거',a:'회견이 무너져도, 증언할 사람만 사라지면 된다',b:'검은 우비가 인천공항으로 움직인다'},
+  {n:'녹음 삭제',a:'언론사 서버에서 녹음을 지운다',b:'녹음기는 진 기자의 손에 있다'}];
+function deduceHTML(){
+  const dd=S.dd;let h=`<h2>추리 시트 · 월요일 10시</h2>`;
+  const missing=REQ.filter(c=>!S.cards[c]);
+  if(missing.length&&dd.step<1)h+=`<p class="tip">수첩에 없는 기록이 있으면 빈칸을 채울 수 없습니다. 막히면 무닌 힌트를 눌러 보세요.</p>`;
+  if(dd.step>=1)h+=`<p class="concl">${CONCL[0]}</p>`;
+  if(dd.step===0){
+    h+=`<div class="sheet">${STEPS[0].map(([l,k])=>`<div class="ln"><span>${l}</span><button class="blank${dd.b[k]?' fill':''}${dd.open===k?' open':''}${dd.bad.includes(k)?' bad':''}" data-act="blank" data-k="${k}">${dd.b[k]?CARDS[dd.b[k]].t:'카드 고르기'}</button></div>`).join('')}</div>`;
+    if(dd.open)h+=`<div class="pick">${Object.keys(S.cards).map(c=>`<button class="chip" data-act="pickc" data-c="${c}">${CARDS[c].t}</button>`).join('')||'<span class="empty">수첩이 비어 있습니다.</span>'}</div>`;
+    h+=`<div class="row"><button class="btn pri" data-act="check">추리 확정</button></div>`}
+  else{h+=`<p class="lead">「그는 언제나 안전장치를 두 개 둡니다.」 무닌이 말했다. 「첫 번째는 'AI 조작'. 그럼 두 번째는요?」</p><p class="tip final">마지막 추리입니다. <b>한 번만 고를 수 있고, 결말이 달라집니다.</b></p><div class="cands">${CANDS.map((c,i)=>`<button class="cand" data-act="final" data-i="${i}"><b>${c.n}</b><span class="k">해석</span><span class="v">${c.a}</span><span class="k">무닌 메모</span><span class="v">${c.b}</span></button>`).join('')}</div>`}
+  return h}
+function check(){const rows=STEPS[0],bad=rows.filter(([,k,a])=>S.dd.b[k]!==a).map(r=>r[1]);S.dd.bad=bad;S.dd.open=null;
+  if(bad.length){S.wrong++;sfx('no');say(`맞지 않는 칸이 ${bad.length}개 있습니다. 붉은 칸을 다시 보세요.`)}else{S.dd.step=1;sfx('ok');say('좋습니다. 이제 마지막 질문입니다.')}save();render()}
+/* ---------- choice (only when chapter 4 left no record) ---------- */
+function choiceHTML(){
+  return `<h2>그날 밤의 선택</h2><p class="lead">챕터 4의 기록이 없습니다. 성수동 인쇄소에서, 서윤아가 USB를 내밀었을 때 당신은 어떻게 했나요?</p>
+  <div class="cands two"><button class="cand" data-act="choose" data-c="k"><b>강태훈에게 넘겼다</b><span class="v">의뢰를 끝내고 성공 보수를 받았다</span></button>
+  <button class="cand" data-act="choose" data-c="y"><b>서윤아와 함께 갔다</b><span class="v">의뢰를 파기하고 녹음을 공개하기로 했다</span></button></div>`}
+/* ---------- common ---------- */
+function savedChoice(){try{const c=localStorage.getItem('raven-choice');if(c==='k'||c==='y')return c;const d=JSON.parse(localStorage.getItem('raven-ch4-v1')||'null');return d&&d.choice||null}catch(e){return null}}
+const fresh=()=>({stage:'title',shown:{},skip:{},marks:{},notes:{},cards:{},log:[],hints:0,tier:{},dec:{},vp:{p:1,s:1,done:false},op:{slots:[null,null,null,null],done:false,bad:[]},dd:{step:0,b:{},open:null,bad:[]},wrong:0,final:null,choice:savedChoice(),mem:null,shorts:false});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const addCard=(c,src)=>{if(!S.cards[c])S.cards[c]={src,at:Object.keys(S.cards).length}};
+function say(t){S.log.push(t);if(S.log.length>3)S.log.shift();const m=$('#mu');if(m)m.outerHTML=muHTML();speak(t);save()}
+const muHTML=()=>`<div class="mu" id="mu" aria-live="polite">${S.log.map((l,i)=>`<p class="${i<S.log.length-1?'old':''}">${l}</p>`).join('')}</div>`;
+const INTRO={s1:'채널 재개. 오늘이 마지막입니다. 기억해 둘 문장을 누르면 핀이 꽂힙니다.',voice:'두 목소리의 음높이 곡선입니다. 변조를 되돌려 겹쳐 보세요.',s2:'회견 20분 전입니다.',press:'질문 카드 6장 중 4장을 순서대로 놓아 주세요. 질문 메모 4줄을 어기면 그가 빠져나갑니다.',deduce:'마지막 추리입니다. 빈칸을 누르고 수첩의 카드를 고르세요.'};
+function go(st){S.stage=st;if(SCENES[st]&&S.shown[st]==null)S.shown[st]=1;if(INTRO[st]&&!S.tier['i'+st]){S.tier['i'+st]=1;S.log.push(INTRO[st]);if(S.log.length>3)S.log.shift()}
+  if(st==='s3'){S.mem=ending()==='C';try{const e=JSON.parse(localStorage.getItem('raven-endings')||'[]');if(!e.includes(ending()))e.push(ending());localStorage.setItem('raven-endings',JSON.stringify(e))}catch(e){}}
+  save();render();window.scrollTo(0,0)}
+function render(){
+  const st=$('#stage'),w=$('#wrap');w.classList.toggle('full',S.stage==='title');
+  let h='';const g=S.stage;
+  if(g==='title')h=titleHTML();else if(SCENES[g])h=novelHTML(g);else if(g==='voice')h=voiceHTML();else if(g==='press')h=pressHTML();else if(g==='deduce')h=deduceHTML();else if(g==='choice')h=choiceHTML();else if(g==='result')h=resultHTML();
+  const oc=st.querySelector('.cut');st.innerHTML=h+(g!=='title'&&g!=='result'?muHTML():'');
+  const nc=st.querySelector('.cut');if(oc&&nc&&oc.dataset.k&&oc.dataset.k===nc.dataset.k){oc.classList.remove('in');nc.replaceWith(oc)}
+  $('#hintBtn').style.display=g==='title'||g==='result'||g==='choice'||SCENES[g]&&!SCENES[g].pins?'none':'';
+  if(g==='voice')requestAnimationFrame(vDraw);
+  renderBook()}
+function renderBook(){
+  const ks=Object.keys(S.cards).sort((a,b)=>S.cards[a].at-S.cards[b].at),ns=Object.values(S.notes);
+  $('#bookN').textContent=ks.length;
+  $('#book').innerHTML=`<h3>추리 수첩 <button class="btn back" data-act="book">닫기</button></h3>`+
+   (ks.length?ks.map(k=>`<div class="card${S.cards[k].src==='hint'||S.cards[k].src==='skip'?' hint':''}"><b>${CARDS[k].t}</b><span>${CARDS[k].d}</span></div>`).join(''):'<p class="empty">아직 단서가 없습니다. 소설 속 문장을 누르면 핀이 꽂힙니다.</p>')+
+   (ns.length?`<p class="fine" style="margin:14px 0 4px">메모</p>${ns.map(n=>`<div class="memo">${n}</div>`).join('')}`:'')}
+function titleHTML(){
+  const sv=localSaved();LASTCUT='';const c=S.choice||savedChoice();
+  return `<div class="poster"><div class="pan">${panHTML('client','10:00 · 출마 기자회견')}</div><div class="pan">${panHTML('office','05:12 · 두 개의 파형')}</div></div>
+  <h1 class="ttl">월요일 10시</h1><p class="sub">레이븐 사건 파일 · 챕터 5 (최종장) · 한남동 유엔빌리지의 스캔들</p>
+  <p class="lead">오늘 오전 10시, 강태훈이 출마를 선언한다. 남은 시간은 다섯 시간. 두 목소리가 같은 사람이라는 걸 증명하고, 기자가 던질 질문의 순서를 정하라. 결말은 세 가지. 당신의 선택이 정한다.</p>
+  <div class="row"><button class="btn pri" data-act="new">마지막 사건 시작</button><button class="btn" data-act="shorts">퍼즐부터 바로 하기</button>${sv?`<button class="btn mint" data-act="cont">이어하기</button>`:''}</div>
+  <p class="fine">${c?`챕터 4의 선택을 찾았습니다: <b>${c==='k'?'강태훈에게 넘겼다':'서윤아와 함께 갔다'}</b>`:'챕터 4의 선택 기록이 없습니다. 결말 직전에 한 번 묻습니다. <a href="../ch4/" style="color:var(--mint)">챕터 4 하러 가기</a>'}</p>
+  <p class="fine">약 15분 · 이 게임은 픽션이며 등장 인물·단체·사건은 실제와 관계없습니다.</p>`}
+function localSaved(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.stage&&d.stage!=='title'?d:null}catch(e){return null}}
+const pinsUsed=id=>Object.keys(S.marks).filter(k=>k.startsWith(id+'-')).length;
+const paraOf=id=>{const p=SCENES[id].paras;return typeof p==='function'?p():p};
+function novelHTML(id){
+  const sc=SCENES[id],ps=paraOf(id),n=S.skip[id]?ps.length:Math.min(S.shown[id],ps.length),left=sc.pins-pinsUsed(id);
+  let h=`<div class="scn"><div><b>${sc.time}</b><span>${sc.place}</span></div>${sc.pins?`<div class="pins">핀 <i>${'●'.repeat(Math.max(0,left))}</i>${'○'.repeat(sc.pins-Math.max(0,left))}</div>`:`<div class="pins">${n>=ps.length?ENDN[ending()]:'● LIVE'}</div>`}</div>`;
+  if(id==='s1'&&!S.skip[id])h+='<p class="tip">기억해 둘 문장을 누르면 핀이 꽂히고 수첩에 기록됩니다. 다시 누르면 뽑을 수 있어요.</p>';
+  h+=cutHTML(cutFor(id,S.skip[id]?1:n));
+  if(S.skip[id])h+=`<p class="sum">${sc.sum}</p>`;
+  else h+='<div class="novel">'+ps.slice(0,n).map((p,pi)=>`<p class="${pi===n-1&&n>1?'new':''}">${p.map((s,si)=>{const sid=`${id}-${pi}-${si}`,t=typeof s==='string'?s:s.t,c=typeof s==='string'?'':s.c;return sc.pins?`<span class="s${S.marks[sid]?' on':''}${c&&(S.tier[id]||0)>=3&&!DECOY.includes(c)?' glow':''}" data-act="mark" data-sid="${sid}" tabindex="0" role="button">${t}</span>`:`<span>${t}</span>`}).join(' ')}</p>`).join('')+'</div>';
+  h+='<div class="row">'+(n<ps.length?`<button class="btn pri" data-act="more">계속</button>${sc.noskip?'':'<button class="btn" data-act="skip">요약만 보기</button>'}`:`<button class="btn pri" data-act="next">${sc.next==='result'?'사건 파일 닫기':'다음으로'}</button>`)+'</div>';
+  return h}
+function markSentence(sid){
+  const [id,pi,si]=sid.split('-');if(!SCENES[id].pins)return;const s=paraOf(id)[+pi][+si],t=typeof s==='string'?s:s.t,c=typeof s==='string'?'':s.c;
+  if(S.marks[sid]){delete S.marks[sid];delete S.notes[sid];if(c&&S.cards[c]&&S.cards[c].src==='self')delete S.cards[c];if(c)delete S.dec[c];say('핀을 뽑았습니다.')}
+  else if(pinsUsed(id)>=SCENES[id].pins){say('핀이 남지 않았습니다. 꽂은 문장을 다시 누르면 뽑을 수 있어요.');return}
+  else{S.marks[sid]=1;if(c){addCard(c,'self');if(DECOY.includes(c))S.dec[c]=1;say(`단서 카드 추가: ${CARDS[c].t}`)}else{S.notes[sid]=t;say('수첩에 메모했습니다.')}}
+  save();render()}
+function hint(){
+  const g=S.stage,k=SCENES[g]?(HINTS[g]?g:null):g;
+  if(!k||!HINTS[k]){say('지금은 드릴 힌트가 없습니다.');return}
+  if(k==='deduce'&&S.dd.step>=1){say('마지막 질문은 당신이 직접 답해야 합니다. 검은 우비가 어디로 가고 있었는지 떠올려 보세요.');return}
+  const tr=Math.min(3,(S.tier[k]||0)+1);if(tr===S.tier[k]&&k!=='deduce'){say(HINTS[k][2]);return}
+  S.tier[k]=tr;S.hints++;
+  if(tr===3&&k==='voice'){S.vp.p=PT;S.vp.s=ST}
+  if(tr===3&&k==='press'&&!S.op.done){S.op.slots=SOL.slice();S.op.bad=[]}
+  if(tr===3&&k==='deduce'){const ms=REQ.filter(c=>!S.cards[c]);if(ms.length){ms.forEach(c=>addCard(c,'hint'));say(HINTS.deduce[2]);save();render();return}
+    const r=STEPS[0].find(([,b,a])=>S.dd.b[b]!==a);if(r){S.dd.b[r[1]]=r[2];say(`"${r[0]}" 칸을 채워 두었습니다.`);save();render();return}
+    say(HINTS.deduce[1]);save();render();return}
+  say(HINTS[k][tr-1]);save();render()}
+function resultHTML(){
+  const e=ending(),self=REQ.filter(c=>S.cards[c]&&S.cards[c].src==='self').length,dec=Object.keys(S.dec).length;
+  const pts=Math.max(0,100-S.hints*8-S.wrong*6-dec*3-(REQ.length-self)*5+(S.mem?10:0));
+  const gr=pts>=95?'S':pts>=80?'A':pts>=60?'B':'C';
+  let got=[];try{got=JSON.parse(localStorage.getItem('raven-endings')||'[]')}catch(x){}
+  const rows=[['결말',ENDN[e]],['스스로 찾은 핵심 단서',`${self}/${REQ.length}`],['무닌 힌트 사용',S.hints+'회'],['대조·질문·추리 오답',S.wrong+'회'],['함정 단서',dec+'개'],['기억 조각',S.mem?'5/5 복원':'잠김']];
+  const TXT={A:'"고마워요"라는 말은 끝내 듣지 못했다. 서랍 속에는 악보 한 장.',B:'회견은 무너졌지만, 증인은 사라졌다. 그가 노린 건 처음부터 회견이 아니었다.',C:'"수고했어, 무닌." 기억 복원 100퍼센트.'};
+  const HOW={A:'챕터 4에서 USB를 강태훈에게 넘긴다',B:'서윤아와 함께 가고, 마지막 추리에서 다른 답을 고른다',C:'서윤아와 함께 가고, 그의 두 번째 안전장치를 간파한다'};
+  return `<div class="res"><div class="grade">${gr}</div><div><h2>챕터 5 「월요일 10시」 완료</h2><p class="tip">${TXT[e]}</p><div class="stat">${rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div></div></div>
+  ${S.mem?`<p class="mem">기억 조각 5/5 · "무닌, 이걸 듣고 있다면 내가 끝내지 못했다는 뜻이겠지. 괜찮아. 넌 기억하는 게 일이니까. 0415, 잊지 말아 줘. …수고했어, 무닌."</p>`:`<p class="mem">기억 조각 5는 잠긴 채 남았습니다. 진짜 결말은 따로 있습니다.</p>`}
+  <div class="teaser"><b>결말 수집 ${got.length}/3</b><div class="ends">${['A','B','C'].map(k=>`<div class="end${got.includes(k)?' got':''}"><b>${got.includes(k)?ENDN[k]:'??? · 미확인 결말'}</b><span>${got.includes(k)?TXT[k]:(k==='C'?'조건: 진짜 결말. 단서는 검은 우비에 있다.':'조건: '+HOW[k])}</span></div>`).join('')}</div>
+  <p class="tip" style="margin-top:14px">레이븐 사건 파일 · 한남동 유엔빌리지의 스캔들은 여기서 닫힙니다. 진엔딩 보너스 영상은 2주 뒤에 공개됩니다.</p></div>
+  <div class="row"><button class="btn pri" data-act="redo">선택을 바꿔 결말 다시 보기</button><button class="btn" data-act="new">처음부터 다시</button><a class="btn" href="../" style="display:inline-flex;align-items:center;text-decoration:none">챕터 1부터</a></div>`}
+function startShorts(){S=fresh();S.shorts=true;S.skip.s1=true;S.shown.s1=1;['m1','m2'].forEach(c=>addCard(c,'skip'));go('voice')}
+document.addEventListener('input',ev=>{if(ev.target.id==='vpP'||ev.target.id==='vpS')vInput()});
+window.addEventListener('resize',()=>{if(S.stage==='voice')vDraw()});
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a!=='snd')startAmb();
+  if(a==='snd'){setSnd(!SND);return}
+  if(a==='more'){const n=S.shown[S.stage];if((PINGS[S.stage]||[]).includes(n+1))sfx('ping');if(S.stage==='s3'&&n===1)sfx('shutter');if(S.stage==='s3'&&n===2)sfx('beat')}
+  if(a==='mark'||a==='pickc'||a==='blank')sfx('pin');if(a==='opin'||a==='opout')sfx('card');if(a==='next')sfx('ok');
+  if(a==='new'){S=fresh();go('s1')}
+  else if(a==='shorts')startShorts();
+  else if(a==='cont'){const d=localSaved();if(d){S=Object.assign(fresh(),d);go(S.stage)}}
+  else if(a==='title'){S.stage='title';save();render()}
+  else if(a==='book')$('#book').classList.toggle('open');
+  else if(a==='hint')hint();
+  else if(a==='mark')markSentence(el.dataset.sid);
+  else if(a==='more'){S.shown[S.stage]++;save();render();const nc=document.querySelector('.cut.in');if(nc&&S.shown[S.stage]>1){nc.scrollIntoView({block:'start',behavior:'smooth'})}else{const ps=document.querySelectorAll('.novel p');if(ps.length)ps[ps.length-1].scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  else if(a==='skip'){S.skip[S.stage]=1;say('요약만 보여 드립니다. 놓친 기록은 나중에 제가 복구해 드릴 수 있어요.');render()}
+  else if(a==='next'){const g=S.stage;go(SCENES[g]?SCENES[g].next:g==='voice'?'s2':g==='press'?'deduce':'s3')}
+  else if(a==='vcheck')vCheck();
+  else if(a==='opin'){const i=S.op.slots.indexOf(null);if(i>=0){S.op.slots[i]=el.dataset.k;S.op.bad=[]}save();render()}
+  else if(a==='opout'){S.op.slots[+el.dataset.i]=null;S.op.bad=[];save();render()}
+  else if(a==='opcheck')opCheck();
+  else if(a==='blank'){S.dd.open=S.dd.open===el.dataset.k?null:el.dataset.k;render()}
+  else if(a==='pickc'){S.dd.b[S.dd.open]=el.dataset.c;S.dd.bad=S.dd.bad.filter(k=>k!==S.dd.open);S.dd.open=null;save();render()}
+  else if(a==='check')check();
+  else if(a==='final'){S.final=+el.dataset.i;sfx('key');say(S.final===1?'증인 제거. …공항입니다. 지금 바로 움직이죠.':'…알겠습니다. 그 가능성에 대비하겠습니다.');S.dd.step=2;go(S.choice?'s3':'choice')}
+  else if(a==='choose'){S.choice=el.dataset.c;try{localStorage.setItem('raven-choice',S.choice)}catch(x){}go('s3')}
+  else if(a==='redo'){S.choice=null;S.final=null;S.dd.step=1;S.shown.s3=null;LASTCUT='';go('deduce')}
+});
+document.addEventListener('keydown',ev=>{const el=ev.target.closest&&ev.target.closest('.s');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();markSentence(el.dataset.sid)}});
+function start(data){
+  if(data&&data.stage)S=Object.assign(fresh(),data);
+  setSnd(SND);['office','pov','client','yoona','jihun'].forEach(k=>{const i=new Image();i.src=`${IMGDIR}${k}.jpg`});
+  if(location.hash==='#puzzle'&&S.stage==='title'){startShorts();return}
+  render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
